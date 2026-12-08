@@ -546,10 +546,11 @@
   :ensure t
   :init
   (elpy-enable)
-  (setq python-shell-interpreter "python")
+  (setq python-shell-interpreter "python3")
+  (setq elpy-rpc-python-command "python3")
   (setq python-shell-interpreter-args "-i")
   :config
-  (pyvenv-workon 'venv)
+  ;; (pyvenv-workon 'venv)
   ;; (pyvenv-workon 'default);; -> native shell completion doesn't work ( Warning (python): Your 'python-shell-interpreter' doesn't seem to support readline )
   ;; (defun elpy-goto-definition-or-rgrep ()
   ;;   "Go to the definition of the symbol at point, if found. Otherwise, run `elpy-rgrep-symbol'."
