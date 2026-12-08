@@ -7,10 +7,10 @@
 cd "$(dirname "$0")"
 
 # ADD ALIASES, FIND BASHRC and ONLY ONCE are inclusion guards
-echo Creating alias file link
+echo "Creating alias file link"
 ./link-file.sh .aliases
 
-echo Creating jed and nano config links
+echo "Creating jed and nano config links"
 ./link-file.sh .jedrc
 ./link-file.sh .nanorc
 
