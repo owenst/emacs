@@ -452,6 +452,28 @@
 (setq next-line-add-newlines nil)
 
 
+;;----------------------------------------------------- ;;
+;;    Create dedicated folders for Emacs clutter        ;;
+;;----------------------------------------------------- ;;
+
+(make-directory "~/.emacs.d/backups/" t)
+(make-directory "~/.emacs.d/autosaves/" t)
+(make-directory "~/.emacs.d/undo-tree/" t)
+(make-directory "~/.emacs.d/lockfiles/" t)
+
+;; 1. Move backup files (file.py~)
+(setq backup-directory-alist '(("." . "~/.emacs.d/backups/")))
+
+;; 2. Move auto-save files (#file.py#)
+(setq auto-save-file-name-transforms '((".*" "~/.emacs.d/autosaves/" t)))
+
+;; 3. Move undo-tree history files (.~undo-tree~)
+(setq undo-tree-history-directory-alist '(("." . "~/.emacs.d/undo-tree/")))
+
+;; 4. Move lockfiles (.#file.py) - Emacs 28+
+(setq lock-file-name-transforms '(("\\`/.*/\\([^/]+\\)\\'" "~/.emacs.d/lockfiles/\\1" t)))
+
+
 
 
 ;; -----------------------------------------------------------------;;
@@ -582,11 +604,23 @@
   :ensure t
   )
 
-;; Buffer-move:
-;;   Swap buffers
-(use-package buffer-move
-  :ensure t
-  )
+
+;; Built-in window navigation & buffer swapping (Emacs 29+)
+;;
+(windmove-default-keybindings)             ;; Shift + Arrow: move focus between windows
+(windmove-swap-states-default-keybindings) ;; Cmd/Super + Shift + Arrow: swap buffers between windows
+
+
+;; iBuffer as default
+(global-set-key (kbd "C-x C-b") 'ibuffer)
+;; • n or p or arrows for movement
+;; • d for delete
+;; • u to unmark
+;; • x to execute
+;; • q to quit
+;; • % n to mark all buffers matching a filename regex (e.g., \.py$ to mark all Python)
+;; • Press * u to mark all unsaved buffers, or * / to mark all directory (dired) buffers, then press D (capital D) to delete them immediately.
+
 
 
 ;;  Zygospore
